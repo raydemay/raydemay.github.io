@@ -33,6 +33,7 @@ The update waves, which we ended up calling Patch Cycles, are as follows:
 
 <figure>
   <img src="{{ '/assets/images/patchcycles.png' | relative_url }}" alt="Test>Pilot>Production Diagram">
+</figure>
 
 These phases are used for both major and minor software updates, and in some cases we use them for phased rollouts of changes to the macOS configuration profiles that we apply to our devices or when a new feature is rolled out that requires additional testing. We use ServiceNow for our CMDB, and we have Patch Cycle as a custom attribute on each asset record. A script periodically writes this value to a Jamf extension attribute which is used to populate the smart groups used for scoping of the configuration profiles and policies.
 
