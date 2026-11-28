@@ -42,8 +42,18 @@ feature_row_3:
     btn_label: "Read More"
     btn_class: "btn--primary"
     excerpt: "Repository of some Python and MATLAB scripts that I wrote to either make my life easier in undergrad or just as a fun exercise. The compressible flow scripts are intended to be used on a Ti-84 Plus CE-T Python Edition calculator as an offline version of this online [Compressible Aerodynamics Calculator](https://www.engapplets.vt.edu/fluids/compresssibleAero/calc.html)"
+feature_row_4:
+  - image_path: https://raw.githubusercontent.com/raydemay/pokedex/main/docs/pikachu_entry.png
+    alt: "Screenshot of the Raspberry Pi Pokédex application showing Pikachu's entry"
+    title: "Raspberry Pi Pokédex"
+    url: "https://github.com/raydemay/pokedex"
+    target: _blank
+    btn_label: "Read More"
+    btn_class: "btn--primary"
+    excerpt: "An offline PyQt6 and SQLite Pokédex application built to run on a Raspberry Pi Zero 2 W with a small TFT display. Features all 1,025 Pokémon across Generations 1–9, regional dex filtering, shiny sprites, evolution chains, caught tracking, and light/dark themes."
 ---
 
 {% include feature_row id="feature_row" type ="left" %}
-{% include feature_row id="feature_row_2" type ="left" %}
 {% include feature_row id="feature_row_3" type ="left" %}
+{% include feature_row id="feature_row_4" type ="left" %}
+{% include feature_row id="feature_row_2" type ="left" %}
