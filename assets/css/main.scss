@@ -4,77 +4,345 @@ search: false
 ---
 
 @charset "utf-8";
-$background-color: #212325;
-$link-color: #bfc6cb;
-$primary-color: #ba0c2f;
-$link-color-hover: $primary-color;
-$link-color-visited: #868e92;
 
+// ==========================================================================
+// Orbital Scarlet Theme Tokens (WCAG AA compliant on dark surfaces)
+// ==========================================================================
+$background-color: #0f131a;
+$text-color: #e6ebf2;
+$muted-text-color: #9aa5b5;
+$primary-color: #ba0c2f; // Ohio State Scarlet for solid fills with white text
+$border-color: #232a38;
+$code-background-color: #141923;
+$code-background-color-dark: #141923;
+$form-background-color: #171c26;
+$footer-background-color: #0b0e14;
+
+$link-color: #f25c6e; // Luminous coral-crimson (~5.9:1 on #0f131a)
+$link-color-hover: #ff8593;
+$link-color-visited: #d47482;
+
+$masthead-link-color: #e6ebf2;
+$masthead-link-color-hover: #f25c6e;
+$navicon-link-color-hover: #f25c6e;
+
+// Typography
+$sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$header-font-family: "Space Grotesk", $sans-serif;
+$monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-/*
-https://github.com/mmistakes/minimal-mistakes/discussions/1219
-
-html {
-  font-size: 12px; // change to whatever
-
-  @include breakpoint($small) {
-    font-size: 12px; // change to whatever
-  }
-
-  @include breakpoint($medium) {
-    font-size: 14px; // change to whatever
-  }
-
-  @include breakpoint($large) {
-    font-size: 16px; // change to whatever
-  }
-
-  @include breakpoint($x-large) {
-    font-size: 18px; // change to whatever
-  }
-}*/
-
-/* https://jun711.github.io/web/adding-scroll-to-top-button-to-a-website*/
-#scroll-to-top {
-  display: block;
-  position: fixed;
-  font-size: 21px;
-  @media (max-width: 600px) {
-      font-size: 20px;
-  }
-  bottom: 25px;
-  right: 4%;
-  @media (max-width: 600px) {
-      right: 5%;
-      bottom: 15px;
-  }
-  
-  opacity: 0;
-  z-index: 99;
-  text-align: center;
-  
-  :last-child {
-    transition: transform 0.7s ease-in-out;
-    
-    &:active, &:hover {
-       transform: translateY(-10%);
-    }
-  }
-  transform: translateY(30%);
-  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+// ==========================================================================
+// Custom Enhancements
+// ==========================================================================
+:root {
+  color-scheme: dark;
+  --os-bg: #0f131a;
+  --os-surface: #171c26;
+  --os-surface-elevated: #1e2533;
+  --os-border: rgba(255, 255, 255, 0.08);
+  --os-border-accent: rgba(242, 92, 110, 0.42);
+  --os-text: #e6ebf2;
+  --os-muted: #9aa5b5;
+  --os-scarlet: #ba0c2f;
+  --os-scarlet-hover: #d4143a;
+  --os-accent: #f25c6e;
 }
 
+html {
+  font-size: 16px;
+}
 
-#scroll-to-top span {
+body {
+  background-color: var(--os-bg);
+  color: var(--os-text);
+  font-family: $sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.page__title,
+.archive__item-title,
+.site-title {
+  font-family: $header-font-family;
+  letter-spacing: -0.015em;
+}
+
+.page__content {
+  line-height: 1.72;
+
+  p, li {
+    color: var(--os-text);
+  }
+
+  a:not(.btn) {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  h2 {
+    border-bottom: 1px solid var(--os-border);
+    padding-bottom: 0.4em;
+    margin-top: 2em;
+  }
+}
+
+// Sticky Frosted Masthead
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(15, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--os-border);
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a {
+    color: var(--os-text);
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--os-accent);
+    }
+  }
+
+  .visible-links a::before {
+    background: var(--os-accent);
+  }
+}
+
+// Home & Projects Hero Overlays
+.page__hero--overlay:not([style*="background-image"]) {
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(186, 12, 47, 0.45), transparent 55%),
+    linear-gradient(135deg, rgba(186, 12, 47, 0.35) 0%, #0f131a 100%);
+  border-bottom: 1px solid var(--os-border);
+}
+
+.layout--home .page__hero--overlay {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(186, 12, 47, 0.34), transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(125, 211, 252, 0.08), transparent 45%),
+    linear-gradient(135deg, #171c26 0%, #0f131a 100%);
+  border-bottom: 1px solid var(--os-border);
+  padding: 3.5em 0;
+}
+
+.page__hero--overlay {
+  .page__title {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn--light-outline {
+    border-color: rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+  }
+}
+
+// Buttons
+.btn--primary {
+  background-color: var(--os-scarlet);
+  color: #ffffff !important;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--os-scarlet-hover);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+}
+
+// Author Sidebar
+.author__avatar img {
+  border: 2px solid var(--os-border-accent);
+  padding: 2px;
+  background-color: var(--os-surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.author__bio {
+  color: var(--os-muted);
+}
+
+.author__urls a {
+  color: var(--os-text);
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--os-accent);
+  }
+}
+
+// Post & Feature Cards
+.list__item,
+.feature__item--left .archive__item,
+.feature__item .archive__item {
+  background-color: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--os-border-accent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list__item:hover,
+  .feature__item--left .archive__item:hover,
+  .feature__item .archive__item:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.archive__item-title a {
+  color: var(--os-text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--os-accent);
+  }
+}
+
+.archive__item-excerpt {
+  color: var(--os-muted);
+}
+
+.archive__item-teaser {
+  border-radius: 8px;
+  overflow: hidden;
+
+  img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+// Code Blocks & Inline Code
+code, kbd, samp, pre {
+  font-family: $monospace;
+}
+
+p > code,
+li > code,
+td > code {
+  background-color: #1c2230;
+  color: #f8b4bc;
+  border: 1px solid var(--os-border);
+  border-radius: 5px;
+  padding: 0.12em 0.4em;
+  font-size: 0.86em;
+}
+
+div.highlighter-rouge,
+figure.highlight {
+  background-color: #141923;
+  border: 1px solid var(--os-border);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+
+  pre.highlight {
+    background-color: transparent;
+  }
+}
+
+// Tables
+.page__content table {
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--os-border);
+
+  thead {
+    background-color: var(--os-surface-elevated);
+    border-bottom: 2px solid var(--os-border-accent);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  th, td {
+    border-color: var(--os-border);
+    padding: 0.65rem 0.9rem;
+  }
+}
+
+// Footer
+.page__footer {
+  background-color: $footer-background-color;
+  border-top: 1px solid var(--os-border);
+  color: var(--os-muted);
+}
+
+// Accessible Focus Ring
+:focus-visible {
+  outline: 2px solid var(--os-accent);
+  outline-offset: 2px;
+}
+
+// Scroll-to-top Button
+#scroll-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 24px;
+  right: 4%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background-color: var(--os-scarlet);
+  color: #ffffff;
+  font-size: 1rem;
   cursor: pointer;
-  color: #ba0c2f;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.15s ease;
 
-  &:hover, &:active {
-      .up-arrow {
-          color: #bfc6cb;
-      }
+  @media (max-width: 600px) {
+    right: 5%;
+    bottom: 16px;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--os-scarlet-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
